@@ -1,0 +1,141 @@
+{
+  "name": "lead-enrich: Automated Lead Enrichment",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": "YOUR_SPREADSHEET_ID",
+        "sheetName": "Leads",
+        "event": "rowAdded"
+      },
+      "id": "2a07cdd5-4708-47cb-a53f-849bd2ac9359",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "command": "=lead-enrich research \"{{ $json.company }}\" --format json"
+      },
+      "id": "f51f7565-f7ad-4dca-8a37-3c0a8422c6a9",
+      "name": "Enrich Company",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = JSON.parse($input.first().json.stdout);\nreturn [{\n  json: {\n    company: result.company.name,\n    domain: result.company.domain,\n    industry: result.company.industry,\n    size: result.company.company_size,\n    description: result.company.description,\n    tech_stack: (result.company.tech_stack || []).join(', '),\n    fit_score: result.fit_score,\n    fit_reasoning: result.fit_reasoning\n  }\n}];"
+      },
+      "id": "1483ff84-b1da-439a-bd97-7a6ddb354c13",
+      "name": "Parse Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": "YOUR_SPREADSHEET_ID",
+        "sheetName": "Leads",
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "ac026a88-4032-4ccc-adb7-601c18c72fdc",
+      "name": "Update Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1000, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.fit_score }}",
+              "operation": "largerEqual",
+              "value2": 80
+            }
+          ]
+        }
+      },
+      "id": "c3f80624-41a4-48e8-a4c4-3548c897d5f6",
+      "name": "Score > 80?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "channel": "#leads",
+        "text": "=:fire: High-score lead: *{{ $json.company }}* ({{ $json.fit_score }}/100)\nIndustry: {{ $json.industry }}\nSize: {{ $json.size }}\nReasoning: {{ $json.fit_reasoning }}"
+      },
+      "id": "769b4350-d836-4f1e-9303-3e9334e173ce",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1500, 200]
+    }
+  ],
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Enrich Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Company": {
+      "main": [
+        [
+          {
+            "node": "Parse Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Results": {
+      "main": [
+        [
+          {
+            "node": "Update Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Score > 80?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score > 80?": {
+      "main": [
+        [
+          {
+            "node": "Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
