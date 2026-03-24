@@ -1,0 +1,117 @@
+[
+  {
+    "company": {
+      "name": "Stripe",
+      "domain": "stripe.com",
+      "description": "Financial infrastructure for the internet. Millions of businesses use Stripe to accept payments, grow revenue, and accelerate new business opportunities.",
+      "industry": "Fintech",
+      "company_size": "1001-5000 employees",
+      "location": "San Francisco, CA",
+      "founded_year": 2010,
+      "tech_stack": ["Ruby", "Go", "React", "TypeScript"],
+      "social_links": {
+        "linkedin": "https://linkedin.com/company/stripe",
+        "twitter": "https://twitter.com/stripe"
+      },
+      "key_services": ["Payments", "Billing", "Connect", "Atlas", "Radar"],
+      "contact_email": null,
+      "phone": null
+    },
+    "fit_score": 92,
+    "fit_reasoning": "Stripe is a strong fit for the ICP: large B2B SaaS company with a modern tech stack including Python-compatible APIs, operating at significant scale in the fintech space.",
+    "enrichment_source": "website",
+    "enriched_at": "2026-03-24T12:00:00+00:00"
+  },
+  {
+    "company": {
+      "name": "Linear",
+      "domain": "linear.app",
+      "description": "Linear is a purpose-built issue tracking and project management tool for modern software teams.",
+      "industry": "Developer Tools",
+      "company_size": "51-200 employees",
+      "location": "San Francisco, CA",
+      "founded_year": 2019,
+      "tech_stack": ["TypeScript", "React", "Node.js"],
+      "social_links": {
+        "linkedin": "https://linkedin.com/company/linear",
+        "twitter": "https://twitter.com/linear"
+      },
+      "key_services": ["Issue Tracking", "Project Management", "Roadmaps"],
+      "contact_email": null,
+      "phone": null
+    },
+    "fit_score": 78,
+    "fit_reasoning": "Linear is a solid fit: B2B SaaS in the developer tools space with the right team size. Slightly lower score as their public tech stack does not prominently feature Python.",
+    "enrichment_source": "website",
+    "enriched_at": "2026-03-24T12:00:01+00:00"
+  },
+  {
+    "company": {
+      "name": "Notion",
+      "domain": "notion.so",
+      "description": "Notion is an all-in-one workspace for notes, docs, project management, and wikis.",
+      "industry": "Productivity Software",
+      "company_size": "501-1000 employees",
+      "location": "San Francisco, CA",
+      "founded_year": 2013,
+      "tech_stack": ["React", "Kotlin", "TypeScript"],
+      "social_links": {
+        "linkedin": "https://linkedin.com/company/notionhq",
+        "twitter": "https://twitter.com/NotionHQ"
+      },
+      "key_services": ["Docs", "Wikis", "Project Management", "AI Assistant"],
+      "contact_email": "team@makenotion.com",
+      "phone": null
+    },
+    "fit_score": 70,
+    "fit_reasoning": "Notion is a well-known B2B SaaS with a large team. Fits the size criteria but is more horizontal productivity than vertical B2B, and Python is not prominent in their stack.",
+    "enrichment_source": "website",
+    "enriched_at": "2026-03-24T12:00:02+00:00"
+  },
+  {
+    "company": {
+      "name": "Vercel",
+      "domain": "vercel.com",
+      "description": "Vercel is a cloud platform for frontend developers, providing hosting and serverless functions.",
+      "industry": "Developer Tools / Cloud",
+      "company_size": "501-1000 employees",
+      "location": "San Francisco, CA",
+      "founded_year": 2015,
+      "tech_stack": ["Next.js", "React", "TypeScript", "Go", "Rust"],
+      "social_links": {
+        "linkedin": "https://linkedin.com/company/vercel",
+        "twitter": "https://twitter.com/vercel"
+      },
+      "key_services": ["Hosting", "Serverless Functions", "Edge Network", "Next.js"],
+      "contact_email": null,
+      "phone": null
+    },
+    "fit_score": 74,
+    "fit_reasoning": "Vercel is a developer-focused B2B SaaS with the right company size. Strong engineering culture, though frontend-focused and does not heavily use Python.",
+    "enrichment_source": "website",
+    "enriched_at": "2026-03-24T12:00:03+00:00"
+  },
+  {
+    "company": {
+      "name": "Supabase",
+      "domain": "supabase.com",
+      "description": "Supabase is an open-source Firebase alternative providing a Postgres database, auth, storage, and edge functions.",
+      "industry": "Developer Tools / Database",
+      "company_size": "51-200 employees",
+      "location": "San Francisco, CA (remote-first)",
+      "founded_year": 2020,
+      "tech_stack": ["TypeScript", "Elixir", "PostgreSQL", "Deno", "Python"],
+      "social_links": {
+        "linkedin": "https://linkedin.com/company/supabase",
+        "twitter": "https://twitter.com/supabase"
+      },
+      "key_services": ["Database", "Auth", "Storage", "Edge Functions", "Realtime"],
+      "contact_email": null,
+      "phone": null
+    },
+    "fit_score": 88,
+    "fit_reasoning": "Supabase is an excellent fit: open-source B2B SaaS in the developer tools space, uses Python in their stack, right company size, and high growth trajectory.",
+    "enrichment_source": "website",
+    "enriched_at": "2026-03-24T12:00:04+00:00"
+  }
+]

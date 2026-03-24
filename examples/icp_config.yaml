@@ -1,0 +1,33 @@
+# Ideal Customer Profile for lead-enrich scoring
+#
+# Use with: lead-enrich enrich leads.csv --icp examples/icp_config.yaml
+
+description: >
+  Growth-stage B2B SaaS companies building developer tools or
+  infrastructure products. Ideally engineering-led with a modern
+  tech stack and a strong open-source presence.
+
+industry:
+  - SaaS
+  - Developer Tools
+  - Infrastructure
+  - Fintech
+
+min_employees: 50
+max_employees: 500
+
+preferred_tech:
+  - Python
+  - TypeScript
+  - Go
+  - React
+  - PostgreSQL
+
+preferred_locations:
+  - United States
+  - Europe
+  - Remote
+
+notes: >
+  Bonus points for companies with public APIs, open-source projects,
+  or active developer communities.
