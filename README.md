@@ -1,8 +1,8 @@
 # lead-enrich
 
-Turn a list of company names into enriched, scored leads in minutes.
+Turn a list of company names into enriched, scored leads — then generate personalized outreach emails and send them.
 
-**lead-enrich** is a CLI tool and Python library that researches companies on the web, uses Claude to extract structured profiles, and scores each lead against your ideal customer profile (ICP).
+**lead-enrich** is a CLI tool and Python library that researches companies on the web, uses Claude to extract structured profiles, scores each lead against your ideal customer profile (ICP), and generates personalized outreach emails ready to send via Gmail/SMTP.
 
 ## Features
 
@@ -10,6 +10,8 @@ Turn a list of company names into enriched, scored leads in minutes.
 - **Web research** — Scrapes homepage and about pages automatically
 - **AI enrichment** — Claude extracts company description, industry, size, tech stack, contacts, and more
 - **ICP scoring** — Score each lead 0-100 against your ideal customer profile with reasoning
+- **AI outreach generation** — Claude writes personalized cold emails based on each company's profile
+- **Email sending** — Send outreach via Gmail/SMTP with one command, or export as draft CSV
 - **Batch processing** — Process lists of companies with progress bars
 - **Multi-format output** — JSON or CSV, stdout or file
 
@@ -41,6 +43,22 @@ lead-enrich enrich leads.csv \
 
 # Research multiple domains
 lead-enrich research stripe.com linear.app notion.so --format csv
+
+# Full pipeline: enrich → score → generate outreach emails
+lead-enrich outreach leads.csv \
+  --icp "B2B SaaS, 50-500 employees, uses Python" \
+  --sender-name "Edgar" \
+  --sender-title "AI Automation Engineer" \
+  --value-prop "I build custom AI pipelines that cut manual work by 80%" \
+  --output drafts.csv
+
+# Generate and send via Gmail
+lead-enrich outreach leads.csv \
+  --icp icp_config.yaml \
+  --sender-name "Edgar" \
+  --sender-title "AI Automation Engineer" \
+  --value-prop "Custom AI automation pipelines" \
+  --min-score 80 --send
 
 # Verbose mode with progress
 lead-enrich enrich leads.csv --verbose --output results.json
@@ -145,6 +163,47 @@ Options:
   -v, --verbose          Verbose logging
 ```
 
+### `lead-enrich outreach`
+
+Full pipeline: enrich companies, score against ICP, generate personalized outreach emails, and optionally send via SMTP.
+
+```
+lead-enrich outreach [OPTIONS] INPUT_FILE
+
+Options:
+  --icp TEXT            ICP description or path to YAML file (required)
+  --sender-name TEXT    Your name (required)
+  --sender-title TEXT   Your title/company (required)
+  --value-prop TEXT     Your value proposition (required)
+  --cta TEXT            Call to action (default: "Would you be open to a
+                        quick 15-minute call this week?")
+  --tone TEXT           Email tone (e.g., 'friendly', 'professional')
+  --min-score INT       Minimum ICP fit score (default: 70)
+  -o, --output PATH    Output file (default: stdout)
+  --format [json|csv]  Output format
+  --send               Send emails via SMTP (requires SMTP env vars)
+  --smtp-host TEXT     SMTP host (default: smtp.gmail.com, or SMTP_HOST)
+  --smtp-port INT      SMTP port (default: 587, or SMTP_PORT)
+  --smtp-user TEXT     SMTP username (or SMTP_USER)
+  --smtp-password TEXT SMTP password (or SMTP_PASSWORD)
+  --from-email TEXT    Sender email (or FROM_EMAIL)
+  --model TEXT         Claude model
+  --api-key TEXT       Anthropic API key
+  -v, --verbose         Verbose logging
+```
+
+#### SMTP Setup (Gmail)
+
+1. Enable 2-Factor Authentication on your Google account
+2. Generate an [App Password](https://myaccount.google.com/apppasswords)
+3. Set environment variables:
+
+```bash
+export SMTP_USER="you@gmail.com"
+export SMTP_PASSWORD="your-app-password"
+export FROM_EMAIL="you@gmail.com"
+```
+
 ## Python API
 
 Use lead-enrich as a library:
@@ -166,6 +225,20 @@ print(profile.name, profile.industry, profile.tech_stack)
 icp = load_icp_from_string("B2B SaaS, 50-500 employees")
 lead = score_lead(profile, icp)
 print(f"Score: {lead.fit_score}/100 - {lead.fit_reasoning}")
+
+# Generate outreach email
+from lead_enrich.models import OutreachConfig
+from lead_enrich.outreach import generate_outreach
+
+config = OutreachConfig(
+    sender_name="Edgar",
+    sender_title="AI Automation Engineer",
+    value_proposition="I build AI pipelines that save 10+ hours/week",
+    call_to_action="Quick 15-min call this week?",
+)
+msg = generate_outreach(lead, config)
+print(f"Subject: {msg.subject}")
+print(f"Body:\n{msg.body}")
 ```
 
 ## Output
@@ -207,12 +280,18 @@ Enricher (Claude API)
   |  - Sends scraped text to Claude
   |  - Extracts structured CompanyProfile
   v
-Scorer (Claude API, optional)
+Scorer (Claude API)
   |  - Scores profile against ICP
   |  - Returns 0-100 score + reasoning
   v
-Exporter (JSON / CSV)
-  |  - Formats and writes output
+Outreach Generator (Claude API, optional)
+  |  - Filters leads by minimum fit score
+  |  - Generates personalized email per lead
+  |  - Subject line + body tailored to company
+  v
+Sender (SMTP, optional)
+  |  - Sends via Gmail/SMTP
+  |  - Or exports as draft CSV/JSON
   v
 Output file or stdout
 ```

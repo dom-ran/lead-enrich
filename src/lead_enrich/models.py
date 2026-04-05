@@ -63,6 +63,27 @@ class ICPConfig(BaseModel):
         return "\n".join(parts)
 
 
+class OutreachConfig(BaseModel):
+    """Configuration for outreach email generation."""
+
+    sender_name: str
+    sender_title: str  # e.g., "AI Automation Engineer at Acme"
+    value_proposition: str  # What you offer
+    call_to_action: str = "Would you be open to a quick 15-minute call this week?"
+    tone: str | None = None  # e.g., "friendly and direct", "professional"
+
+
+class OutreachMessage(BaseModel):
+    """A generated outreach email ready to send or export."""
+
+    recipient_company: str
+    recipient_email: str | None = None
+    subject: str
+    body: str
+    fit_score: int = Field(ge=0, le=100)
+    sent: bool = False
+
+
 class EnrichmentInput(BaseModel):
     """A single input item to enrich — either a company name or a domain."""
 

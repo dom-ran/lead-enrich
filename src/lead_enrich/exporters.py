@@ -9,7 +9,7 @@ from io import StringIO
 from pathlib import Path
 from typing import Any
 
-from lead_enrich.models import CompanyProfile, ScoredLead
+from lead_enrich.models import CompanyProfile, OutreachMessage, ScoredLead
 
 # Flat CSV columns for a company profile
 _PROFILE_COLUMNS = [
@@ -92,6 +92,35 @@ def scored_to_csv(leads: list[ScoredLead]) -> str:
     writer.writeheader()
     for lead in leads:
         writer.writerow(_flatten_scored(lead))
+    return buf.getvalue()
+
+
+# ---------------------------------------------------------------------------
+# Outreach export
+# ---------------------------------------------------------------------------
+
+_OUTREACH_COLUMNS = [
+    "recipient_company",
+    "recipient_email",
+    "subject",
+    "body",
+    "fit_score",
+    "sent",
+]
+
+
+def outreach_to_json(messages: list[OutreachMessage]) -> str:
+    """Serialize outreach messages to JSON."""
+    return json.dumps([m.model_dump() for m in messages], indent=2, default=str)
+
+
+def outreach_to_csv(messages: list[OutreachMessage]) -> str:
+    """Serialize outreach messages to CSV."""
+    buf = StringIO()
+    writer = csv.DictWriter(buf, fieldnames=_OUTREACH_COLUMNS, extrasaction="ignore")
+    writer.writeheader()
+    for m in messages:
+        writer.writerow(m.model_dump())
     return buf.getvalue()
 
 
